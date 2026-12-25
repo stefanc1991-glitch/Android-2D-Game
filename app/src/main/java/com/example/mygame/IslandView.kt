@@ -36,7 +36,8 @@ class IslandView(private val art: Art, private val state: Survival) {
                 art.part(canvas, art.ground, wave * TILE, 32, TILE, TILE, x * TILE - left, y * TILE - top)
             }
         }
-        canvas.drawBitmap(ground, -left.toFloat(), -top.toFloat(), null)
+        // Not drawBitmap(ground, x, y), which would rescale it if the phone's display size setting changes.
+        art.part(canvas, ground, left, top, world.width, world.height, 0, 0)
 
         // From top to bottom, so that whatever is nearer covers what is behind it.
         val people = if (showHero) state.others + state.hero else state.others
