@@ -148,6 +148,7 @@ class PlayScene(private val game: Game, private val state: Survival) : Scene {
 
     override fun pause() {
         controls.release()
+        bagOpen = !state.dead // so that nothing attacks right after coming back
         save()
     }
 
